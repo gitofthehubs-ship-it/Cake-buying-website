@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cookies by Wilson — Sweet &amp; Crispy Cakes &amp; Bakery</title>
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle floating hearts & cookie-crumb background canvas -->
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+
+  <!-- Promo Top Announcement Ribbon -->
+  <div class="top-ribbon">
+    <div class="top-ribbon__inner">
+      <span class="ribbon-bow" aria-hidden="true">&#127872;</span>
+      <span>Fresh cakes baked every morning at <strong>412 Blossom Sugar Lane</strong>! Spin our Cake Wheel below for an in-store treat!</span>
+      <button class="top-ribbon__cta" id="jumpToWheelBtn" type="button">Spin &amp; Save</button>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
+    <div class="container nav-inner">
+      <a href="#hero" class="brand-lockup" aria-label="Cookies by Wilson Home">
+        <span class="brand-logo-ring">
+          <img src="assets/logo.jpg" alt="Cookies by Wilson logo" class="brand-logo-img" />
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Cookies by Wilson</span>
+          <span class="brand-tag">Sweet &amp; Crispy · Bakery &amp; Cakes</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary navigation">
+        <a href="#menu">Our Cakes</a>
+        <a href="#builder">Build a Cake</a>
+        <a href="#wheel">Cake Wheel</a>
+        <a href="#visit">Visit Us</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-pill" id="favFilterBtn" type="button" title="Saved favorite cakes" aria-label="View saved favorite cakes">
+          <span class="heart-icon" aria-hidden="true">&#9829;</span>
+          <span id="favCount">0</span>
+        </button>
+        <button class="orders-pill" id="openOrdersBtn" type="button" aria-label="View your orders">
+          <span aria-hidden="true">&#128230;</span>
+          <span class="orders-pill__label">Orders</span>
+          <span class="orders-badge" id="ordersCount">0</span>
+        </button>
+        <button class="cart-pill" id="openCartBtn" type="button" aria-label="Open cart">
+          <span aria-hidden="true">&#127856;</span>
+          <span class="cart-pill__label">Cart</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="open-status-pill" id="openStatusPill">
+            <span class="status-dot"></span>
+            <span id="openStatusText">Fresh batches ready today · 8 AM – 7 PM</span>
+          </div>
+
+          <h1 class="hero-title">
+            Scalloped Cakes &amp; <span class="script-accent">Sweet &amp; Crispy</span> Magic.
+          </h1>
+
+          <p class="hero-subtitle">
+            Walk into our cozy pink-and-buttercream bakery for hand-piped celebration cakes crowned with our famous crispy chocolate-chip cookies, satin ribbon bows, and real vanilla buttercream.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#menu" class="btn btn-primary btn-lg">
+              <span>Explore Our Cakes</span>
+              <span aria-hidden="true">&#8594;</span>
+            </a>
+            <a href="#builder" class="btn btn-secondary btn-lg">
+              <span>Build Your Own Cake</span>
+            </a>
+          </div>
+
+          <div class="hero-mood-row">
+            <span class="mood-label">Craving right now?</span>
+            <div class="mood-chips">
+              <button class="mood-chip" type="button" data-filter="Chocolate">Rich Chocolate</button>
+              <button class="mood-chip" type="button" data-filter="Fruity">Fresh Berries</button>
+              <button class="mood-chip" type="button" data-filter="Cookie-Topped">Cookie Crunch</button>
+            </div>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-pill">
+              <strong>4.9 &#9733;</strong>
+              <span>1,200+ happy locals</span>
+            </div>
+            <div class="stat-pill">
+              <strong>Baked Daily</strong>
+              <span>Zero freezer cakes</span>
+            </div>
+            <div class="stat-pill">
+              <strong>20 Min</strong>
+              <span>Express pickup</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-cake-card">
+            <img src="assets/hero-cake.jpg" alt="Two-tier buttercream celebration cake with blush pink bows and crispy chocolate chip cookies" class="hero-cake-img" />
+            <!-- Floating Logo Medallion Seal -->
+            <div class="hero-logo-seal" title="Official Cookies by Wilson Seal">
+              <img src="assets/logo.jpg" alt="Cookies by Wilson scalloped seal" />
+            </div>
+            <!-- Interactive floating promo tag -->
+            <div class="hero-floating-tag hero-floating-tag--bottom">
+              <span class="tag-emoji" aria-hidden="true">&#127850;</span>
+              <div>
+                <strong>Signature Cookie Bow Cake</strong>
+                <span>Top seller · Reserve a whole cake or slice</span>
+              </div>
+              <button class="btn-mini" type="button" data-quick-add="cookie-crunch">Add</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scalloped divider echoing the logo edge -->
+      <div class="scallop-divider scallop-divider--to-cream" aria-hidden="true"></div>
+    </section>
+
+    <!-- Fresh Out of the Oven Ticker -->
+    <section class="oven-strip" aria-label="Today's bakery highlights">
+      <div class="oven-strip__track">
+        <span>&#10024; Warm Crispy Cookie Topping Batch at 11:30 AM</span>
+        <span>&#127872; Free Satin Ribbon Gift Wrap on Every Whole Cake</span>
+        <span>&#128205; Visit 412 Blossom Sugar Lane, Maplewood</span>
+        <span>&#127856; Buy Any Celebration Cake, Get a Mini Cookie Bag 50% Off</span>
+        <span>&#10024; Warm Crispy Cookie Topping Batch at 11:30 AM</span>
+        <span>&#127872; Free Satin Ribbon Gift Wrap on Every Whole Cake</span>
+        <span>&#128205; Visit 412 Blossom Sugar Lane, Maplewood</span>
+        <span>&#127856; Buy Any Celebration Cake, Get a Mini Cookie Bag 50% Off</span>
+      </div>
+    </section>
+
+    <!-- Signature Cakes Menu -->
+    <section class="section menu-section" id="menu">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Baked Fresh Every Morning</span>
+          <h2 class="section-title">Our Signature Cakes</h2>
+          <p class="section-desc">
+            Tap any cake to peek inside the layers, save your favorites, or drop one straight into your pickup box.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter cakes by category">
+          <button class="filter-pill is-active" type="button" data-filter="All">All Cakes</button>
+          <button class="filter-pill" type="button" data-filter="Signature">Signature</button>
+          <button class="filter-pill" type="button" data-filter="Chocolate">Chocolate</button>
+          <button class="filter-pill" type="button" data-filter="Fruity">Fruity</button>
+          <button class="filter-pill" type="button" data-filter="Cookie-Topped">Cookie-Topped</button>
+          <button class="filter-pill" type="button" data-filter="Favorites">&#9829; Saved</button>
+        </div>
+
+        <div class="cakes-grid" id="cakesGrid">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <div class="scallop-divider scallop-divider--to-blush" aria-hidden="true"></div>
+
+    <!-- Interactive Custom Cake Builder -->
+    <section class="section builder-section" id="builder">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Interactive Cake Studio</span>
+          <h2 class="section-title">Build Your Dream Cake</h2>
+          <p class="section-desc">
+            Customize every ruffle, bow, flavor, and piped message—watch your cake transform live before we bake it for you!
+          </p>
+        </div>
+
+        <div class="builder-grid">
+          <!-- Live Cake Preview Panel -->
+          <div class="builder-preview-card">
+            <div class="builder-preview-header">
+              <span class="live-badge">&#9679; Live Preview</span>
+              <span class="builder-servings" id="builderServings">Serves 12–16 guests</span>
+            </div>
+
+            <div class="svg-stage">
+              <svg id="cakePreviewSvg" viewBox="0 0 360 320" class="cake-svg" role="img" aria-label="Live custom cake preview">
+                <!-- Background soft circle -->
+                <circle cx="180" cy="175" r="132" fill="#FFF6DC" stroke="#F87B89" stroke-width="2" stroke-dasharray="6 6" />
+                <!-- Pedestal Stand -->
+                <ellipse cx="180" cy="278" rx="92" ry="12" fill="#E8D4C4" />
+                <rect x="166" y="246" width="28" height="32" rx="6" fill="#F2E4D8" />
+                <ellipse cx="180" cy="246" rx="116" ry="16" fill="#FFFCF5" stroke="#DFC8B8" stroke-width="2" />
+                <!-- Upper Tier Group (shown for 2-Tier) -->
+                <g id="svgTopTier" style="display:none;">
+                  <rect id="svgTopSponge" x="120" y="96" width="120" height="58" rx="10" fill="#FAD1D8" stroke="#E8B8C0" stroke-width="1.5" />
+                  <ellipse id="svgTopRim" cx="180" cy="96" rx="60" ry="12" fill="#FFF2CC" stroke="#E6D5A9" stroke-width="1.5" />
+                </g>
+                <!-- Main Cake Tier -->
+                <rect id="svgMainBody" x="82" y="152" width="196" height="86" rx="14" fill="#FFF2CC" stroke="#E6D5A9" stroke-width="2" />
+                <!-- Frosting Drip / Band -->
+                <path id="svgDrip" d="M82 162 Q94 188 106 164 Q118 198 132 166 Q146 190 160 164 Q174 202 190 164 Q206 190 220 166 Q234 196 248 164 Q262 186 278 162 L278 152 Q180 166 82 152 Z" fill="#FBB6BF" />
+                <!-- Top Surface -->
+                <ellipse id="svgMainTop" cx="180" cy="152" rx="98" ry="18" fill="#FFF8E3" stroke="#E6D5A9" stroke-width="1.5" />
+                <!-- Scalloped Bottom Trim -->
+                <g id="svgScallops" fill="#FFFCF5"></g>
+                <!-- Decorative Topper Group -->
+                <g id="svgToppers"></g>
+                <!-- Custom Message Plaque -->
+                <rect x="116" y="196" width="128" height="28" rx="14" fill="#FFFCF5" fill-opacity="0.95" stroke="#F87B89" stroke-width="1.5" />
+                <text id="svgCakeText" x="180" y="214" text-anchor="middle" fill="#5C3422" font-family="Caveat, cursive" font-size="16" font-weight="700">Happy Birthday!</text>
+              </svg>
+            </div>
+
+            <!-- Branded Gift Box Seal Strip -->
+            <div class="builder-seal-strip">
+              <img src="assets/logo.jpg" alt="Cookies by Wilson box sticker" class="mini-seal-logo" />
+              <div class="builder-seal-copy">
+                <strong>Packed in our signature ribbon box</strong>
+                <span id="builderCookieNote">Includes crispy cookie crumb garnish!</span>
+              </div>
+              <div class="builder-price-box">
+                <span class="price-label">Est. Total</span>
+                <strong id="builderTotalPrice">$48</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controls Panel -->
+          <div class="builder-controls-card">
+            <div class="control-group">
+              <label class="control-label">1. Choose Your Size</label>
+              <div class="option-grid option-grid--2" data-builder="size">
+                <button class="opt-btn" type="button" data-value="petite" data-price="36" data-servings="Serves 6–8 guests">6" Petite <span>$36</span></button>
+                <button class="opt-btn is-selected" type="button" data-value="celebration" data-price="48" data-servings="Serves 12–16 guests">8" Celebration <span>$48</span></button>
+                <button class="opt-btn" type="button" data-value="grand" data-price="66" data-servings="Serves 20–26 guests">10" Grand Party <span>$66</span></button>
+                <button class="opt-btn" type="button" data-value="twotier" data-price="98" data-servings="Serves 32+ guests">2-Tier Showstopper <span>$98</span></button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label">2. Pick Sponge Flavor</label>
+              <div class="option-grid option-grid--2" data-builder="sponge">
+                <button class="opt-btn is-selected" type="button" data-value="Vanilla Bean">Vanilla Bean</button>
+                <button class="opt-btn" type="button" data-value="Rich Dark Cocoa">Rich Dark Cocoa</button>
+                <button class="opt-btn" type="button" data-value="Strawberry Cloud">Strawberry Cloud</button>
+                <button class="opt-btn" type="button" data-value="Red Velvet">Red Velvet</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label">3. Frosting Palette (Logo Inspired)</label>
+              <div class="swatch-row" data-builder="frosting">
+                <button class="swatch-btn is-selected" type="button" data-value="Buttercream" data-body="#FFF2CC" data-top="#FFF9E6" data-drip="#FBB6BF" data-stroke="#E6D29E">
+                  <span class="swatch-dot" style="background:#FFF2CC; border-color:#FBB6BF;"></span>
+                  <span>Buttercream</span>
+                </button>
+                <button class="swatch-btn" type="button" data-value="Blush Pink" data-body="#FBB6BF" data-top="#FDD5DB" data-drip="#FFFCF5" data-stroke="#E595A0">
+                  <span class="swatch-dot" style="background:#FBB6BF; border-color:#FFFCF5;"></span>
+                  <span>Blush Pink</span>
+                </button>
+                <button class="swatch-btn" type="button" data-value="Coral Rose" data-body="#F87B89" data-top="#F8A3AE" data-drip="#FFF2CC" data-stroke="#D95B69">
+                  <span class="swatch-dot" style="background:#F87B89; border-color:#FFF2CC;"></span>
+                  <span>Coral Rose</span>
+                </button>
+                <button class="swatch-btn" type="button" data-value="Cocoa Fudge" data-body="#6E3F29" data-top="#845037" data-drip="#5C3422" data-stroke="#4D2A1B">
+                  <span class="swatch-dot" style="background:#6E3F29; border-color:#5C3422;"></span>
+                  <span>Cocoa Fudge</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label">4. Signature Topper</label>
+              <div class="option-grid option-grid--2" data-builder="topper">
+                <button class="opt-btn is-selected" type="button" data-value="bows" data-price="4">Satin Pink Bows <span>+$4</span></button>
+                <button class="opt-btn" type="button" data-value="cookies" data-price="5">Crispy Cookie Crown <span>+$5</span></button>
+                <button class="opt-btn" type="button" data-value="berries" data-price="6">Glazed Berries <span>+$6</span></button>
+                <button class="opt-btn" type="button" data-value="hearts" data-price="3">Dark Choco Hearts <span>+$3</span></button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="cakeMessageInput">5. Piped Message on Plaque</label>
+              <input type="text" id="cakeMessageInput" class="text-input" maxlength="20" value="Happy Birthday!" placeholder="e.g., Sweetest Day!" />
+            </div>
+
+            <label class="addon-toggle">
+              <input type="checkbox" id="cookieBagAddon" />
+              <span class="addon-toggle__ui" aria-hidden="true"></span>
+              <span class="addon-toggle__text">
+                <strong>Add Signature Gift Bag of 6 Crispy Cookies</strong>
+                <small>Just like our logo — tied with a cocoa ribbon (+$12)</small>
+              </span>
+            </label>
+
+            <button class="btn btn-primary btn-lg btn-block" id="addCustomCakeBtn" type="button">
+              Add Custom Cake to Cart — <span id="builderBtnPrice">$52</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="scallop-divider scallop-divider--to-cream" aria-hidden="true"></div>
+
+    <!-- Interactive Spin-the-Cake-Wheel Promo Section -->
+    <section class="section wheel-section" id="wheel">
+      <div class="container wheel-grid">
+        <div class="wheel-copy">
+          <span class="eyebrow">Sweet In-Store Surprise</span>
+          <h2 class="section-title">Spin the Cake Wheel!</h2>
+          <p class="section-desc">
+            Feeling lucky? Spin our bakery wheel to unlock a fresh promo code you can redeem online or right at our counter on Blossom Sugar Lane.
+          </p>
+
+          <div class="wheel-result-card" id="wheelResultCard">
+            <span class="wheel-result-emoji" id="wheelResultEmoji">&#127881;</span>
+            <div>
+              <strong id="wheelResultTitle">Ready for a sweet surprise?</strong>
+              <p id="wheelResultSub">Give the wheel a spin — every wedge wins a real treat or discount!</p>
+            </div>
+            <div class="promo-pill" id="wonPromoPill" hidden>
+              <code id="wonPromoCode">SWEET10</code>
+              <button type="button" id="applyWonCodeBtn" class="btn-mini">Apply</button>
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-lg" id="spinWheelBtn" type="button">
+            &#10024; Spin for a Sweet Deal
+          </button>
+        </div>
+
+        <div class="wheel-visual">
+          <div class="wheel-pointer" aria-hidden="true">&#9660;</div>
+          <div class="wheel-outer-ring">
+            <canvas id="wheelCanvas" width="380" height="380" aria-label="Interactive prize wheel"></canvas>
+            <button class="wheel-center-logo" id="wheelCenterBtn" type="button" aria-label="Spin wheel">
+              <img src="assets/logo.jpg" alt="Spin Cookies by Wilson Wheel" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visit Our Bakery / Storefront / Reviews -->
+    <section class="section visit-section" id="visit">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Come Say Hi &amp; Smell the Frosting</span>
+          <h2 class="section-title">Visit Cookies by Wilson</h2>
+          <p class="section-desc">
+            Drop by for a warm cookie pairing, grab a celebration cake from our display dome, or pick up your pre-ordered custom box.
+          </p>
+        </div>
+
+        <div class="visit-grid">
+          <div class="visit-photo-card">
+            <img src="assets/bakery-storefront.jpg" alt="Cozy blush pink and buttercream interior of Cookies by Wilson bakery with glass cake domes" class="visit-photo" />
+            <div class="visit-photo-overlay">
+              <img src="assets/logo.jpg" alt="Cookies by Wilson badge" class="visit-seal" />
+              <div>
+                <strong>Walk-ins always welcome!</strong>
+                <span>Free cookie sample with every cake consultation.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="visit-info-card">
+            <div class="info-row">
+              <span class="info-icon" aria-hidden="true">&#128205;</span>
+              <div>
+                <strong>Bakery Address</strong>
+                <p id="bakeryAddress">412 Blossom Sugar Lane, Suite B<br />Maplewood, OR 97214</p>
+                <div class="info-actions">
+                  <button class="btn-chip" id="copyAddressBtn" type="button">Copy Address</button>
+                  <a class="btn-chip" href="https://maps.google.com/?q=412+Blossom+Sugar+Lane+Maplewood+OR+97214" target="_blank" rel="noopener">Open in Maps &#8599;</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <span class="info-icon" aria-hidden="true">&#128338;</span>
+              <div>
+                <strong>Opening Hours</strong>
+                <p>Tue – Fri: 8:00 AM – 7:00 PM<br />Sat – Sun: 9:00 AM – 8:00 PM<br />Monday: Closed (Recipe &amp; prep day!)</p>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <span class="info-icon" aria-hidden="true">&#128222;</span>
+              <div>
+                <strong>Call or Email</strong>
+                <p>(503) 555-0194 · hello@cookiesbywilson.com</p>
+              </div>
+            </div>
+
+            <!-- Interactive Stylized Map Card -->
+            <div class="mini-map" role="img" aria-label="Map preview showing Cookies by Wilson at 412 Blossom Sugar Lane">
+              <div class="mini-map__road mini-map__road--h"></div>
+              <div class="mini-map__road mini-map__road--v"></div>
+              <span class="map-street-label map-street-label--h">Blossom Sugar Ln</span>
+              <span class="map-street-label map-street-label--v">Honey Oak Ave</span>
+              <div class="map-pin">
+                <img src="assets/logo.jpg" alt="" />
+                <span>We're here!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Customer Love Carousel -->
+        <div class="reviews-card">
+          <div class="reviews-top">
+            <span class="eyebrow">Sweet Words From Our Neighbors</span>
+            <div class="review-nav">
+              <button class="circle-arrow" id="prevReviewBtn" type="button" aria-label="Previous review">&#8592;</button>
+              <button class="circle-arrow" id="nextReviewBtn" type="button" aria-label="Next review">&#8594;</button>
+            </div>
+          </div>
+          <blockquote class="review-quote" id="reviewQuote">
+            “The Crispy Cookie Crunch Cake stole my daughter’s entire birthday party. The buttercream tastes like pure heaven and the pink bows were adorable!”
+          </blockquote>
+          <div class="review-meta">
+            <span class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <strong id="reviewAuthor">— Maya R., Maplewood</strong>
+          </div>
+          <div class="review-dots" id="reviewDots"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo.jpg" alt="Cookies by Wilson Logo" class="footer-logo" />
+        <p class="footer-tagline">Sweet &amp; Crispy cakes, cookies, and ribbon-wrapped joy.</p>
+        <p class="footer-address">412 Blossom Sugar Lane, Suite B · Maplewood, OR 97214</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#menu">Signature Cakes</a>
+        <a href="#builder">Build a Cake</a>
+        <a href="#wheel">Cake Wheel</a>
+        <a href="#visit">Visit &amp; Hours</a>
+      </div>
+
+      <div class="footer-newsletter">
+        <strong>Get Fresh-Out-of-the-Oven Alerts</strong>
+        <form id="newsletterForm" class="newsletter-form">
+          <input type="email" id="newsletterEmail" placeholder="you@example.com" required />
+          <button type="submit" class="btn btn-coral">Join</button>
+        </form>
+        <small>No spam — just weekend flavor drops &amp; cookie giveaways.</small>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Cookies by Wilson Bakery · Made with buttercream &amp; love.</span>
+    </div>
+  </footer>
+
+  <!-- Amazon-Style Full Cake Detail & Reviews Page -->
+  <div class="product-page" id="productPage" hidden aria-modal="true" role="dialog" aria-labelledby="pdTitle">
+    <div class="product-page__topbar">
+      <div class="container product-page__topbar-inner">
+        <button type="button" class="btn-chip" id="closeProductPageBtn">&#8592; Back to All Cakes</button>
+        <span class="pd-breadcrumb" id="pdBreadcrumb">Cookies by Wilson &rsaquo; Signature Cakes</span>
+      </div>
+    </div>
+
+    <div class="container product-page__content">
+      <div class="pd-main-grid">
+        <!-- Left: 4-Image Gallery (Amazon Style) -->
+        <div class="pd-gallery">
+          <div class="pd-thumbs" id="pdThumbs" role="listbox" aria-label="Cake gallery thumbnails">
+            <!-- Populated dynamically -->
+          </div>
+          <div class="pd-main-img-card">
+            <img id="pdMainImg" src="" alt="" class="pd-main-img" />
+            <span class="pd-badge" id="pdBadge">Best Seller</span>
+            <div class="pd-img-caption" id="pdImgCaption">Full Cake View · Hover to zoom</div>
+          </div>
+        </div>
+
+        <!-- Center: Cake Details & Highlights -->
+        <div class="pd-info">
+          <a href="#visit" class="pd-brand-link" id="pdBrandLink">Visit the Cookies by Wilson Bakery</a>
+          <h2 class="pd-title" id="pdTitle">Cake Name</h2>
+
+          <div class="pd-rating-bar">
+            <span class="pd-avg-num" id="pdAvgNum">4.8</span>
+            <span class="pd-stars-inline" id="pdStarsInline">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <button type="button" class="pd-reviews-jump" id="pdReviewsJump">52 ratings</button>
+          </div>
+
+          <hr class="pd-divider" />
+
+          <div class="pd-price-block">
+            <span class="pd-price-label">Price:</span>
+            <strong class="pd-price" id="pdPrice">$46</strong>
+            <span class="pd-fresh-tag">Baked fresh daily · Ribbon-wrapped</span>
+          </div>
+
+          <div class="pd-size-block">
+            <label class="control-label">Size:</label>
+            <div class="size-chips" id="pdSizeChips"></div>
+          </div>
+
+          <p class="pd-desc" id="pdDesc"></p>
+
+          <div class="pd-about">
+            <strong>About this cake</strong>
+            <ul id="pdLayers"></ul>
+          </div>
+
+          <div class="pd-tags" id="pdTags"></div>
+        </div>
+
+        <!-- Right: Amazon-Style Buy Box -->
+        <aside class="pd-buybox">
+          <strong class="pd-buybox__price" id="pdBuyBoxPrice">$46</strong>
+          <div class="pd-buybox__stock">&#10003; Freshly Baked &amp; Ready Today</div>
+          <p class="pd-buybox__delivery">
+            <strong>Pick Up in Store</strong> in ~20 mins at 412 Blossom Sugar Ln, or <strong>Deliver to House</strong> in 35–45 mins.
+          </p>
+
+          <div class="pd-qty-row">
+            <label for="pdQtySelect">Qty:</label>
+            <select id="pdQtySelect" class="text-input">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+            </select>
+          </div>
+
+          <button type="button" class="btn btn-primary btn-block pd-btn-cart" id="pdAddToCartBtn">Add to Cart</button>
+          <button type="button" class="btn btn-secondary btn-block pd-btn-buy" id="pdBuyNowBtn">Buy Now</button>
+
+          <div class="pd-buybox__meta">
+            <div><span>Ships / Baked by</span><strong>Cookies by Wilson</strong></div>
+            <div><span>Packaging</span><strong>Satin Ribbon Box</strong></div>
+            <div><span>Cancel Rule</span><strong>Free before 50% prep</strong></div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Scroll Down: Full Customer Reviews Section -->
+      <section class="pd-reviews-section" id="pdReviewsSection">
+        <div class="pd-reviews-grid">
+          <!-- Left: Overall Rating Breakdown + Write a Review -->
+          <div class="pd-reviews-summary">
+            <h3>Customer reviews</h3>
+            <div class="pd-overall-row">
+              <span class="pd-stars-big" id="pdOverallStars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <strong id="pdOverallText">4.7 out of 5</strong>
+            </div>
+            <p class="pd-total-ratings" id="pdTotalRatings">52 global ratings</p>
+
+            <div class="pd-histogram" id="pdHistogram">
+              <!-- 5 star to 1 star bars -->
+            </div>
+
+            <div class="pd-write-box" id="pdWriteReviewBox">
+              <!-- Populated dynamically: 1 review per cake after receiving -->
+            </div>
+          </div>
+
+          <!-- Right: Star Filter + All ~50 Reviews -->
+          <div class="pd-reviews-feed">
+            <div class="pd-reviews-feed__header">
+              <h4 id="pdFeedHeading">Top reviews from our bakery customers</h4>
+              <div class="pd-star-filters" id="pdStarFilters">
+                <button type="button" class="btn-chip is-active" data-star-filter="all">All</button>
+                <button type="button" class="btn-chip" data-star-filter="5">5 &#9733;</button>
+                <button type="button" class="btn-chip" data-star-filter="4">4 &#9733;</button>
+                <button type="button" class="btn-chip" data-star-filter="3">3 &#9733;</button>
+                <button type="button" class="btn-chip" data-star-filter="2">2 &#9733;</button>
+                <button type="button" class="btn-chip" data-star-filter="1">1 &#9733;</button>
+              </div>
+            </div>
+
+            <div class="pd-reviews-list" id="pdReviewsList">
+              <!-- ~50+ fluctuating reviews rendered here -->
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Slide-out Bakery Box (Cart) Drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Your cart" aria-hidden="true">
+    <div class="cart-header">
+      <div class="cart-header-title">
+        <img src="assets/logo.jpg" alt="" class="cart-mini-logo" />
+        <h3>Cart</h3>
+      </div>
+      <button class="modal-close modal-close--static" id="closeCartBtn" type="button" aria-label="Close cart">&times;</button>
+    </div>
+
+    <div class="cart-items" id="cartItems">
+      <!-- Rendered dynamically -->
+    </div>
+
+    <div class="cart-footer" id="cartFooter">
+      <div class="promo-input-row">
+        <input type="text" id="promoCodeInput" placeholder="Promo code (try SWEET10)" />
+        <button type="button" class="btn-chip" id="applyPromoBtn">Apply</button>
+      </div>
+      <div class="cart-totals">
+        <div><span>Subtotal</span><strong id="cartSubtotal">$0.00</strong></div>
+        <div class="discount-row" id="discountRow" hidden><span>Sweet Discount</span><strong id="cartDiscount">-$0.00</strong></div>
+        <div class="grand-total"><span id="cartTotalLabel">Total</span><strong id="cartTotal">$0.00</strong></div>
+      </div>
+
+      <div class="fulfillment-box">
+        <div class="fulfillment-toggle" role="group" aria-label="Order fulfillment option">
+          <button type="button" class="fulfill-btn is-active" data-fulfill="pickup">&#127978; Pick Up in Store</button>
+          <button type="button" class="fulfill-btn" data-fulfill="delivery">&#128666; Deliver to House</button>
+        </div>
+
+        <div id="pickupDetails" class="fulfillment-details">
+          <label for="pickupSlot">Pickup at 412 Blossom Sugar Ln:</label>
+          <select id="pickupSlot" class="text-input">
+            <option value="20">Ready in ~20 mins (Fresh now!)</option>
+            <option value="45">Today · 45 mins prep</option>
+            <option value="90">Today · 1.5 hrs later</option>
+            <option value="180">Later Today · 3 hrs</option>
+          </select>
+        </div>
+
+        <div id="deliveryDetails" class="fulfillment-details" hidden>
+          <label for="deliveryAddressInput">House Delivery Address:</label>
+          <input type="text" id="deliveryAddressInput" class="text-input" placeholder="e.g., 742 Maple St, Maplewood" />
+          <div class="fulfillment-eta" id="deliveryEtaNote">
+            &#9201; Estimated delivery: <strong>35–45 mins</strong> from order
+          </div>
+        </div>
+      </div>
+
+      <button class="btn btn-primary btn-lg btn-block" id="reserveBoxBtn" type="button">
+        Buy Cart
+      </button>
+    </div>
+  </aside>
+
+  <!-- Slide-out My Orders Drawer -->
+  <div class="drawer-backdrop" id="ordersBackdrop" hidden></div>
+  <aside class="cart-drawer" id="ordersDrawer" aria-label="Your orders" aria-hidden="true">
+    <div class="cart-header">
+      <div class="cart-header-title">
+        <img src="assets/logo.jpg" alt="" class="cart-mini-logo" />
+        <h3>My Orders</h3>
+      </div>
+      <button class="modal-close modal-close--static" id="closeOrdersBtn" type="button" aria-label="Close orders">&times;</button>
+    </div>
+    <div class="orders-policy-banner">
+      &#128338; Cancel anytime before your order crosses the <strong>50% prep mark</strong>!
+    </div>
+    <div class="orders-tabs" id="ordersTabs" role="tablist" aria-label="Filter orders">
+      <button type="button" class="orders-tab is-active" data-order-tab="active">On the Way</button>
+      <button type="button" class="orders-tab" data-order-tab="history">Order History</button>
+    </div>
+    <div class="cart-items" id="ordersList">
+      <!-- Rendered dynamically -->
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <script src="app.js"></script>
+</body>
+</html>
